@@ -140,7 +140,10 @@ graph.add_edge("save", END)
 gemini_agent = graph.compile()
 
 
-def ask(token, chat, question, key):
-    model = ChatGoogleGenerativeAI(model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-                                   api_key=key, max_retries=3)
+def ask(token, chat, question, key, model_name=None):
+    model = ChatGoogleGenerativeAI(
+        model=model_name or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        api_key=key,
+        max_retries=3,
+    )
     return gemini_agent.invoke({"chat": chat, "question": question}, context=Context(token, model))["reply"]
